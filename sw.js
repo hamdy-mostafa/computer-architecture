@@ -1,22 +1,29 @@
 /* Offline cache for the Computer Architecture study site.
    Everything the site is made of is precached on install, so after one visit
    the pages open with no connection. Paths are relative, so the same worker
-   works under /<repo>/ on GitHub Pages and at a domain root. */
-const VERSION = 'ca-v1';
+   works under /<repo>/ on GitHub Pages and at a domain root.
+
+   VERSION changes with every build: activating a new worker deletes every
+   other cache, so a phone that still holds the previous lectures drops them
+   the first time it opens the site online. */
+const VERSION = 'ca-v2';
 const PAGES = [
-  './', './index.html',
-  './l1.html', './l2.html', './l3.html', './l4.html',
-  './l5.html', './l6.html', './l7.html', './l8.html',
-  './review.html'
+  './', './index.html', './l1.html', './l2.html', './l3.html', './l4.html', './l5.html', './l6.html', './l7.html', './l8.html', './l9.html', './l10.html', './questions.html', './review.html'
 ];
 const ASSETS = [
   './assets/style.css',
-  './assets/fonts/aime-300.woff2', './assets/fonts/aime-400.woff2',
-  './assets/fonts/aime-700.woff2', './assets/fonts/aime-800.woff2',
-  './assets/fonts/melange-grotesk-350.woff2', './assets/fonts/melange-grotesk-400.woff2',
-  './assets/fonts/melange-grotesk-500.woff2', './assets/fonts/melange-grotesk-600.woff2',
+  './assets/fonts/aime-300.woff2',
+  './assets/fonts/aime-400.woff2',
+  './assets/fonts/aime-700.woff2',
+  './assets/fonts/aime-800.woff2',
+  './assets/fonts/melange-grotesk-350.woff2',
+  './assets/fonts/melange-grotesk-400.woff2',
+  './assets/fonts/melange-grotesk-500.woff2',
+  './assets/fonts/melange-grotesk-600.woff2',
   './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
