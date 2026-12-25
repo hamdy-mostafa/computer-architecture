@@ -5225,6 +5225,53 @@ body {
     line-height: 1.75;
   }
 }
+.ca-pts {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 4px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ca-pt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--ds-hairline);
+  direction: ltr;
+}
+.ca-pt:first-child {
+  border-top: none;
+}
+.ca-pt-en {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ds-ink-2);
+  text-align: left;
+  background: #fff;
+}
+.ca-pt-ar {
+  padding: 9px 12px;
+  font-size: 15px;
+  line-height: 1.75;
+  text-align: right;
+  direction: rtl;
+  background: #fafafa;
+  border-inline-start: 1px solid var(--ds-hairline);
+}
+@media (max-width: 600px) {
+  .ca-pt {
+    grid-template-columns: 1fr;
+  }
+  .ca-pt-ar {
+    border-inline-start: none;
+    border-top: 1px dashed var(--ds-hairline);
+  }
+  .ca-pt-en {
+    font-size: 14px;
+  }
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
 body:has(> #root > .artifact-card){background:transparent}body:has(> #root > .artifact-card)>#root{padding:0}#root>.artifact-card{border-radius:0;box-shadow:none;background:transparent}
